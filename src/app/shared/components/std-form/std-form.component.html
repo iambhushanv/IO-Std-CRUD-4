@@ -1,0 +1,37 @@
+
+<div class="card">
+    <div class="card-body">
+        <h2>{{isInEditMode? 'Update Student': 'Add Student'}}</h2>
+        <form #stdForm="ngForm" (ngSubmit)="onAdd()">
+            <div class="form-group">
+                <label for="firstname">First Name</label>
+                <input ngModel required name="fname" type="text" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input ngModel required name="lname" type="text" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input ngModel required name="email" type="text" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="contact">Contact</label>
+                <input ngModel required name="contact" type="number" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="isActive">Is Active</label>
+                <select ngModel required name="isActive" type="text" class="form-control">
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select>
+            </div>
+            <button [disabled]="stdForm.invalid" *ngIf="!isInEditMode" mat-raised-button color="primary"
+                class="btn-block" type="submit">Add Student</button>
+            <button
+            (click)="onUpdate()"
+             [disabled]="stdForm.invalid" *ngIf="isInEditMode" mat-raised-button
+                color="warn" class="btn-block" type="button">Update Student</button>
+        </form>
+    </div>
+</div>
